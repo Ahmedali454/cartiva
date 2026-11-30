@@ -21,7 +21,7 @@ jobs:
       - name: Unzip product photos
         run: |
           mkdir -p site
-          cp index.html firebase-config.js site/
+          if [ -f cartiva-github.zip ]; then unzip -q -o cartiva-github.zip -d site; fi; if [ -f index.html ]; then cp index.html firebase-config.js site/; fi
           if [ -f img.zip ]; then unzip -q -o img.zip -d site; fi
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
